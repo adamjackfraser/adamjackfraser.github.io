@@ -1,4 +1,4 @@
-# quintuplin.github.io
+# adamjackfraser.github.io
 
 Personal site of Jack Fraser: home, about, and resume (PDF served from Google Drive). Built with Jekyll on GitHub Pages, originally following http://jmcglone.com/guides/github-pages/ for CSCI 362 at the College of Charleston.
 

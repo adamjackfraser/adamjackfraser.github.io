@@ -1,5 +1,5 @@
 name: Jack Fraser
-url: https://quintuplin.github.io
+url: https://adamjackfraser.github.io
 baseurl: ""
 markdown: kramdown
 permalink: /blog/:year/:month/:day/:title

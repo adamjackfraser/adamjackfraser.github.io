@@ -142,5 +142,9 @@ for post in _posts/*.md; do
 	fi
 done
 
+# The GitHub account is now adamjackfraser, so no page links the old account (#138).
+oldAccount=$(grep -rIil 'github\.com/quintuplin' "$site")
+[ -z "$oldAccount" ] || err "links to the old GitHub account in: $(echo $oldAccount)"
+
 [ "$fail" -eq 0 ] && echo "site check passed"
 exit "$fail"

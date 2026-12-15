@@ -5,9 +5,10 @@ layout: feed
 <feed xmlns="http://www.w3.org/2005/Atom">
 
 	<title>Jack Fraser's Blog</title>
-	<link href="http://quintuplin.github.io/blog/atom.xml" rel="self"/>
-	<link href="http://quintuplin.github.io/blog"/>
+	<link href="{{ site.url }}/blog/atom.xml" rel="self"/>
+	<link href="{{ site.url }}/blog"/>
 	<updated>{{ site.time | date_to_xmlschema }}</updated>
+	{% comment %}Atom ids are permanent, so feed and entry ids keep the old host and feed readers do not re-show entries.{% endcomment %}
 	<id>http://quintuplin.github.io/blog</id>
 	<author>
 		<name>Jack Fraser</name>
@@ -17,7 +18,7 @@ layout: feed
 	{% for post in site.posts %}
 		<entry>
 			<title>{{ post.title }}</title>
-			<link href="http://quintuplin.github.io{{ post.url }}"/>
+			<link href="{{ site.url }}{{ post.url }}"/>
 			<updated>{{ post.date | date_to_xmlschema }}</updated>
 			<id>http://quintuplin.github.io{{ post.id }}</id>
 			<content type="html">{{ post.content | xml_escape }}</content>

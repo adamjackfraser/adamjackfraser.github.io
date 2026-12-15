@@ -6,7 +6,7 @@ err() { echo "FAIL: $*" >&2; fail=1; }
 
 [ -f "$site/projects/index.html" ] || err "missing projects/index.html"
 # The old Simulations index URL stays live as a redirect to Projects.
-grep -q 'http-equiv="refresh" content="0; *url=\(https://quintuplin\.github\.io\)\{0,1\}/projects/\{0,1\}"' "$site/simulations/index.html" 2>/dev/null || err "simulations/index.html does not redirect to /projects"
+grep -q 'http-equiv="refresh" content="0; *url=\(https://adamjackfraser\.github\.io\)\{0,1\}/projects/\{0,1\}"' "$site/simulations/index.html" 2>/dev/null || err "simulations/index.html does not redirect to /projects"
 
 # Standalone pages and the data files they fetch are served verbatim, nested study pages and their stylesheets too (#60).
 studyPages=$(find studies -name '*.html' | sort)
@@ -141,6 +141,10 @@ for post in _posts/*.md; do
 		grep -qF -e "$title" "$site/blog/index.html" 2>/dev/null || err "$post is missing from blog/index.html"
 	fi
 done
+
+# The GitHub account is now adamjackfraser, so no page links the old account (#138).
+oldAccount=$(grep -rIil 'github\.com/quintuplin' "$site")
+[ -z "$oldAccount" ] || err "links to the old GitHub account in: $(echo $oldAccount)"
 
 [ "$fail" -eq 0 ] && echo "site check passed"
 exit "$fail"
